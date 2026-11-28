@@ -1,0 +1,8 @@
+# Ignore compiled binaries and object files
+a.out
+*.o
+*.exe
+
+# Ignore IDE specific settings if needed
+.vscode/
+.idea/
