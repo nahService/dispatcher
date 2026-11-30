@@ -1,4 +1,5 @@
 #include <ctype.h>
+#include <limits.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -32,6 +33,33 @@ int isVinValid(char *vin_digits) {
   return 1;
 }
 
+int isVinWeightValid(char str[18]) {
+  int sum = 0;
+  int positionWeight[17] = {8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2};
+
+  static const signed char characterWeight[UCHAR_MAX + 1] = {
+      ['A'] = 1, ['J'] = 1, ['1'] = 1, ['B'] = 2, ['K'] = 2, ['S'] = 2,
+      ['2'] = 2, ['C'] = 3, ['L'] = 3, ['T'] = 3, ['3'] = 3, ['D'] = 4,
+      ['M'] = 4, ['U'] = 4, ['4'] = 4, ['E'] = 5, ['N'] = 5, ['V'] = 5,
+      ['5'] = 5, ['F'] = 6, ['W'] = 6, ['6'] = 6, ['G'] = 7, ['P'] = 7,
+      ['X'] = 7, ['7'] = 7, ['H'] = 8, ['Y'] = 8, ['8'] = 8, ['R'] = 9,
+      ['Z'] = 9, ['9'] = 9, ['O'] = 0};
+
+  for (int i = 0; i < 17; i++) {
+    unsigned char c = (unsigned char)str[i];
+
+    if (characterWeight[c] == 0 && c != '0') {
+      return -1;
+    }
+
+    int value = characterWeight[c];
+
+    sum += value * positionWeight[i];
+  }
+
+  return sum % 11;
+}
+
 // validates plate based on SIZE only
 int isPlateValid(char *plate_digits) {
   if (strlen(plate_digits) == 5 && strlen(plate_digits) <= 8) {
@@ -42,7 +70,7 @@ int isPlateValid(char *plate_digits) {
 
 // parses year from VIN number
 int isVinYear(char year30, char year) {
-  static const char lookup[] = "ABCDEFGHJKLMNPRSTVWXY123456789";
+  static char lookup[] = "ABCDEFGHJKLMNPRSTVWXY123456789";
   char cycle30 = 0;
 
   if (year30 >= '0' && year30 <= '9') {
@@ -71,7 +99,7 @@ int isVinYear(char year30, char year) {
 
 int main() {
 
-  char veh_stk_num[10], veh_year[10], veh_make[25], veh_model[15], veh_vin[17],
+  char veh_stk_num[10], veh_year[10], veh_make[25], veh_model[15], veh_vin[18],
       veh_plate[15], veh_miles[15], veh_color[10], veh_keycode[10],
       veh_lishi[10], veh_keyprogram[40], veh_sysprogram[10];
 
@@ -117,6 +145,7 @@ int main() {
 
   printf("%d\n", isVinValid(veh_vin));
   printf("%d\n", isPlateValid(veh_plate));
+  printf("%d\n", isVinWeightValid(veh_vin));
 
   printf("-----------------------------------\n");
 
