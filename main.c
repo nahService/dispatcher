@@ -33,6 +33,7 @@ int isVinValid(char *vin_digits) {
   return 1;
 }
 
+// validates VIN number based on NASTIF digit check
 int isVinWeightValid(char str[18]) {
   int sum = 0;
   int positionWeight[17] = {8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2};
@@ -115,21 +116,21 @@ int main() {
   fgets(veh_vin, sizeof(veh_vin), stdin);
   nLineRemove(veh_vin);
 
-  // ### Try to parse below info from vin number ####
-
   int valid_veh_year = isVinYear(veh_vin[6], veh_vin[9]);
 
-  printf("Enter Vehicle Make: ");
-  fgets(veh_make, sizeof(veh_make), stdin);
-  nLineRemove(veh_make);
+  // ### Try to parse below info from vin number ####
 
-  printf("Enter Vehicle Model: ");
-  fgets(veh_model, sizeof(veh_model), stdin);
-  nLineRemove(veh_model);
+  // printf("Enter Vehicle Make: ");
+  // fgets(veh_make, sizeof(veh_make), stdin);
+  // nLineRemove(veh_make);
 
-  printf("Enter Vehicle Color: ");
-  fgets(veh_color, sizeof(veh_color), stdin);
-  nLineRemove(veh_color);
+  // printf("Enter Vehicle Model: ");
+  // fgets(veh_model, sizeof(veh_model), stdin);
+  // nLineRemove(veh_model);
+
+  // printf("Enter Vehicle Color: ");
+  // fgets(veh_color, sizeof(veh_color), stdin);
+  // nLineRemove(veh_color);
 
   // #######################################################
 
@@ -143,9 +144,19 @@ int main() {
 
   printf("-----------------------------------\n");
 
+  char valid_veh_state[2];
+  char valid_veh_plate[10];
+
+  strncpy(valid_veh_state, veh_plate, 2);
+  strncpy(valid_veh_plate, veh_plate + 3, 10);
+  valid_veh_state[2] = '\0';
+  valid_veh_plate[10] = '\0';
+
   printf("%d\n", isVinValid(veh_vin));
   printf("%d\n", isPlateValid(veh_plate));
   printf("%d\n", isVinWeightValid(veh_vin));
+  printf("%s\n", valid_veh_state);
+  printf("%s\n", valid_veh_plate);
 
   printf("-----------------------------------\n");
 
